@@ -280,6 +280,11 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: review which files the app writes for personal data and whether the backup exclusion flag is set on them. Dynamic: make a device backup after adding test data, then check whether those files appear in the backup in readable form.
 **If failed:** Medium. Data that is protected in the app but plain in a backup can be read by anyone with access to that backup, without opening the app at all.
 
+### PRIVACY-14 - The user can get a copy of their data
+**Verify:** A user who asks for a copy of their personal data gets the full set the app holds about them, in a readable format, within the time the privacy page promises.
+**How:** Static: review the data export request flow and what records it gathers. Dynamic: create a test account, add data across the app's features, request the export, and read the file to check nothing the app collected is missing.
+**If failed:** Medium. A partial export leaves the user unable to see or move what the app holds about them, and a missing or broken export breaks the privacy promise the app made.
+
 ---
 ## Reference
 
