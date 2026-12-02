@@ -106,6 +106,11 @@ MASVS is the source standard; the checks below are the iOS-specific version of i
 **How:** Dynamic: send repeated bad logins through Burp and watch for throttling, CAPTCHA, or temporary lockout.
 **If failed:** Medium. Unhindered guessing turns any weak password or short OTP into an entry point.
 
+### AUTH-6 - One-time codes expire and cannot be reused
+**Verify:** One-time codes expire after a short window, work only once, and a used or expired code is rejected.
+**How:** Dynamic: request a code, use it once, then replay the same code and confirm it is rejected. Wait past the expiry time and try again to confirm it no longer works.
+**If failed:** Medium. A code that stays valid or works twice can be reused by anyone who intercepts it, and a long-lived code gives an attacker more time to guess it.
+
 ---
 
 ## MASVS-NETWORK — Network Communication
