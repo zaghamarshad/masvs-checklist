@@ -82,14 +82,14 @@ MASVS is the source standard; the checks below are the iOS-specific version of i
 ## MASVS-AUTH — Authentication and Session Management
 
 ### AUTH-1 — Biometric auth is bound to the Keychain, not a flag
-**Verify:** Sensitive data is protected by `SecAccessControl` with biometry flags. No boolean "biometryPassed" in UserDefaults guarding screens.
+**Verify:** Sensitive data is protected by `SecAccessControl` with biometry flags. No boolean \"biometryPassed\" in UserDefaults guarding screens.
 **How:** Static: review biometric flows. Dynamic: try flipping the flag or bypassing the check.
 **If failed:** High. A flag is not access control.
 
 ### AUTH-2 — Sessions die server-side on logout
 **Verify:** After logout, the old access and refresh tokens are rejected by the backend.
 **How:** Dynamic: capture a token in Burp, log out in the app, replay the token.
-**If failed:** Medium. A stolen token stays useful after the user "logged out".
+**If failed:** Medium. A stolen token stays useful after the user \"logged out\".
 
 ### AUTH-3 — Sensitive actions require fresh authentication
 **Verify:** Payments, password changes, and PII exports ask for biometry or password again.
@@ -131,7 +131,7 @@ MASVS is the source standard; the checks below are the iOS-specific version of i
 **If failed:** Medium. URLs end up in proxy logs, analytics, and referer headers.
 
 ### NETWORK-4 — Every API endpoint enforces authentication
-**Verify:** No endpoint returns or mutates data without a valid token, including "internal" or versioned paths.
+**Verify:** No endpoint returns or mutates data without a valid token, including \"internal\" or versioned paths.
 **How:** Dynamic: replay requests without the Authorization header; fuzz for hidden endpoints.
 **If failed:** High. Client-side checks are not access control.
 
@@ -289,6 +289,11 @@ These apply based on the threat model, not to every app. A consumer social app a
 **Verify:** A user who asks for a copy of their personal data gets the full set the app holds about them, in a readable format, within the time the privacy page promises.
 **How:** Static: review the data export request flow and what records it gathers. Dynamic: create a test account, add data across the app's features, request the export, and read the file to check nothing the app collected is missing.
 **If failed:** Medium. A partial export leaves the user unable to see or move what the app holds about them, and a missing or broken export breaks the privacy promise the app made.
+
+### PRIVACY-15 - Support requests carry only what support needs
+**Verify:** A support email, feedback form, or diagnostics report sent from inside the app includes only the details support needs to fix the problem, and it does not attach tokens, full logs, or other users' data by default.
+**How:** Static: review what the support and diagnostics code attaches before sending. Dynamic: send a test support request from the app and read the message and its attachments line by line for anything the user did not choose to send.
+**If failed:** Low to Medium. A support message leaves the app and lands in an inbox or ticketing system, so anything extra in it is a disclosure the user did not agree to.
 
 ---
 ## Reference
