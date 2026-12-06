@@ -295,6 +295,11 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: review what the support and diagnostics code attaches before sending. Dynamic: send a test support request from the app and read the message and its attachments line by line for anything the user did not choose to send.
 **If failed:** Low to Medium. A support message leaves the app and lands in an inbox or ticketing system, so anything extra in it is a disclosure the user did not agree to.
 
+### PRIVACY-16 - Data shared with other companies is named in the disclosure
+**Verify:** The privacy disclosure names every company that receives personal data from the app and what each one gets, and no personal data goes to a company that is not named there.
+**How:** Static: list the analytics, ads, crash reporting, and payment SDKs in the project and compare their destinations against the privacy disclosure. Dynamic: run the app behind a proxy on first launch and after sign in, and note every endpoint that receives personal data.
+**If failed:** Medium. Data sent to a company the disclosure does not name breaks the privacy promise even when the app's own code handles user data with care, and it is a common App Store review question.
+
 ---
 ## Reference
 
