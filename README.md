@@ -300,6 +300,12 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: list the analytics, ads, crash reporting, and payment SDKs in the project and compare their destinations against the privacy disclosure. Dynamic: run the app behind a proxy on first launch and after sign in, and note every endpoint that receives personal data.
 **If failed:** Medium. Data sent to a company the disclosure does not name breaks the privacy promise even when the app's own code handles user data with care, and it is a common App Store review question.
 
+### PRIVACY-17 - Data collected for one purpose is not reused for another
+**Verify:** Data collected for the feature the user agreed to is used only for that feature, and it is not reused for ads, marketing, or a new feature without a fresh choice from the user.
+**How:** Static: trace where each collected field flows after it is collected, and check the destination matches the stated purpose. Dynamic: use the feature, then check that no new use appears, such as the data showing up in ad targeting or a marketing list.
+**If failed:** Medium. Reusing data for a purpose the user never agreed to breaks the privacy promise even when the collection itself was disclosed, and it is hard for the user to notice after the fact.
+
+
 ---
 ## Reference
 
