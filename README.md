@@ -306,6 +306,11 @@ These apply based on the threat model, not to every app. A consumer social app a
 **If failed:** Medium. Reusing data for a purpose the user never agreed to breaks the privacy promise even when the collection itself was disclosed, and it is hard for the user to notice after the fact.
 
 
+### PRIVACY-18 - The contact list is not uploaded whole
+**Verify:** When a feature needs contacts, the app sends only the contacts and fields that feature needs, and it does not upload the user's whole address book to find a few matches.
+**How:** Static: review the contacts code and what it sends to the server. Dynamic: grant contacts access with a test address book, run the feature behind a proxy, and check whether contacts the user never picked leave the device.
+**If failed:** Medium. The address book holds other people's names, numbers, and email addresses, and those people never agreed to be uploaded.
+
 ---
 ## Reference
 
