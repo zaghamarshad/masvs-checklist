@@ -311,6 +311,11 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: review the contacts code and what it sends to the server. Dynamic: grant contacts access with a test address book, run the feature behind a proxy, and check whether contacts the user never picked leave the device.
 **If failed:** Medium. The address book holds other people's names, numbers, and email addresses, and those people never agreed to be uploaded.
 
+### PRIVACY-19 - The app does not read the clipboard without a paste
+**Verify:** The app reads the clipboard only when the user pastes or taps a control that clearly uses the copied content, and it does not read the clipboard on launch or when returning to the foreground.
+**How:** Static: review pasteboard reads and check what triggers each one. Dynamic: copy a marker value in another app, launch the app and switch back to it, and watch for a paste prompt or any sign the marker was read before a paste action.
+**If failed:** Medium. The clipboard often holds passwords, codes, and private text copied for another app, so reading it without a paste takes data the user never offered to this app.
+
 ---
 ## Reference
 
