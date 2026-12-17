@@ -316,6 +316,11 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: review pasteboard reads and check what triggers each one. Dynamic: copy a marker value in another app, launch the app and switch back to it, and watch for a paste prompt or any sign the marker was read before a paste action.
 **If failed:** Medium. The clipboard often holds passwords, codes, and private text copied for another app, so reading it without a paste takes data the user never offered to this app.
 
+### PRIVACY-20 - Shared photos do not carry hidden location data
+**Verify:** When the app shares or uploads a photo the user picked, location metadata in the file is removed unless the feature needs it and the user was told it would be sent.
+**How:** Static: review the share and upload code for metadata handling. Dynamic: pick a test photo with location data in it, share or upload it through the app, then inspect the file that arrives and check whether the location fields are still there.
+**If failed:** Medium. A photo shared for one purpose can quietly tell every reader where it was taken, including the user's home.
+
 ---
 ## Reference
 
