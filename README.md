@@ -321,6 +321,12 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: review the share and upload code for metadata handling. Dynamic: pick a test photo with location data in it, share or upload it through the app, then inspect the file that arrives and check whether the location fields are still there.
 **If failed:** Medium. A photo shared for one purpose can quietly tell every reader where it was taken, including the user's home.
 
+
+### PRIVACY-21 - Recording starts only on a clear action
+**Verify:** Camera and microphone recording starts only when the user takes a clear action to record, it stops when the user ends it or leaves the feature, and no recording runs in the background without a visible sign.
+**How:** Static: review where capture sessions are started and stopped, and what happens when the app moves to the background. Dynamic: open the feature without recording, leave it, and lock the device while recording, watching the system recording indicator each time.
+**If failed:** High. Recording the user without a clear action takes audio or video they never agreed to give, and it is the kind of failure that ends trust in the app.
+
 ---
 ## Reference
 
