@@ -327,6 +327,10 @@ These apply based on the threat model, not to every app. A consumer social app a
 **How:** Static: review where capture sessions are started and stopped, and what happens when the app moves to the background. Dynamic: open the feature without recording, leave it, and lock the device while recording, watching the system recording indicator each time.
 **If failed:** High. Recording the user without a clear action takes audio or video they never agreed to give, and it is the kind of failure that ends trust in the app.
 
+## Writing up a failed check
+
+Name the check by its ID, such as STORAGE-2, so the reader can find the exact check in this list. Say what you saw, where you saw it, and how you confirmed it, then give the severity from the check and the fix in plain words. Keep the evidence short and free of real user data: a screenshot or log line that proves the point is enough, and anything sensitive in it should be covered before the report is shared.
+
 ---
 ## Reference
 
