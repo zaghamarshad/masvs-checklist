@@ -339,3 +339,7 @@ Name the check by its ID, such as STORAGE-2, so the reader can find the exact ch
 - OWASP Mobile Top 10 (the risk list behind the priorities)
 
 Checklist version: 1.0. Built from real iOS assessment work. PRs welcome: if a check is wrong or missing, say so with evidence.
+
+## Marking a check not applicable
+
+Mark a check not applicable only when the feature it covers is truly absent, and write the reason next to the mark. For example, a check on stored tokens does not apply to an app with no account and no token, and the note should say so. If the feature exists but could not be tested, mark the check as not tested instead, name what blocked the test, and leave it open. A quiet not applicable mark with no reason reads the same as a pass to the next reviewer.
