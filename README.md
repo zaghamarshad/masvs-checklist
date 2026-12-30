@@ -331,6 +331,12 @@ These apply based on the threat model, not to every app. A consumer social app a
 
 Name the check by its ID, such as STORAGE-2, so the reader can find the exact check in this list. Say what you saw, where you saw it, and how you confirmed it, then give the severity from the check and the fix in plain words. Keep the evidence short and free of real user data: a screenshot or log line that proves the point is enough, and anything sensitive in it should be covered before the report is shared.
 
+
+### PRIVACY-22 - Calendar and reminders access stays limited to the feature
+**Verify:** Calendar and reminders access is requested only when the user uses a feature that needs it, the app reads or writes only the calendars and lists that feature needs, and event titles or notes are not sent to analytics or logs.
+**How:** Static: review where calendar and reminder access is requested and which stores are read. Dynamic: deny access and confirm the rest of the app still works, then allow it and confirm only the expected calendar or list is touched.
+**If failed:** Medium. Broad calendar access exposes private plans that the feature never needed.
+
 ---
 ## Reference
 
