@@ -337,6 +337,11 @@ Name the check by its ID, such as STORAGE-2, so the reader can find the exact ch
 **How:** Static: review where calendar and reminder access is requested and which stores are read. Dynamic: deny access and confirm the rest of the app still works, then allow it and confirm only the expected calendar or list is touched.
 **If failed:** Medium. Broad calendar access exposes private plans that the feature never needed.
 
+### PRIVACY-23 - Health data is read only for the feature shown
+**Verify:** Health data is requested only when the user opens a feature that needs it, the app asks for only the types that feature uses, and health values are not sent to analytics, ads, or logs.
+**How:** Static: review where health access is requested and which types are listed. Dynamic: deny access and confirm the rest of the app still works, then allow one type and confirm other types stay unread.
+**If failed:** High. Health data is among the most private data on the phone, and broad access exposes far more than the feature needs.
+
 ---
 ## Reference
 
